@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-canvas: #f7f7f3;
+  --color-sage-tint: #eef1e6;
+  --color-ink-primary: #141810;
+  --color-ink-secondary: #434a3c;
+  --color-ink-muted: #687060;
+  --color-olive-primary: #4e612d;
+  --color-olive-hover: #3d4d22;
+  --color-gold-accent: #c89b2b;
+
+  --animate-fade-slide-up: fade-slide-up 0.7s ease-out both;
+  --animate-fade-slide-up-delayed: fade-slide-up 0.85s ease-out 0.12s both;
+  --animate-wave-tilt: wave-tilt 2.2s ease-in-out infinite;
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+  80% {
+    transform: rotate(0deg);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@utility bg-portrait-grid {
+  background-image:
+    linear-gradient(to right, rgba(78, 97, 45, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(78, 97, 45, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+}
